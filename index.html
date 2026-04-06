@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>muru | 記憶にある光を、空間へ</title>
+<meta name="description" content="muru（ムル）は、記憶の中にある柔らかな光を空間に再現するための照明ブランドです。陶器、ガラス、真鍮、ファブリックの素材を活かしたペンダントライト・ブラケットライト・テーブルランプ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --off-white: #F5F0EB;
+  --dark-navy: #1C2B3A;
+  --gold: #B8965A;
+  --gold-light: #D4B882;
+  --text-primary: #1C2B3A;
+  --text-secondary: #5A6A7A;
+  --text-light: #8A95A2;
+  --bg-warm: #F5F0EB;
+  --bg-cream: #FAF7F3;
+  --border-light: rgba(28, 43, 58, 0.08);
+  --font-jp: 'Noto Serif JP', 'Yu Mincho', serif;
+  --font-en: 'EB Garamond', 'Georgia', serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-jp);
+  color: var(--text-primary);
+  background-color: var(--bg-warm);
+  line-height: 1.9;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ===== Typography ===== */
+.font-en { font-family: var(--font-en); }
+.font-jp { font-family: var(--font-jp); }
+
+h1, h2, h3 { font-weight: 400; letter-spacing: 0.04em; }
+
+/* ===== Utility ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 24px; }
+}
+
+/* ===== Fade-in Animation ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in-delay-1 { transition-delay: 0.15s; }
+.fade-in-delay-2 { transition-delay: 0.3s; }
+.fade-in-delay-3 { transition-delay: 0.45s; }
+.fade-in-delay-4 { transition-delay: 0.6s; }
+
+/* ===== Navigation ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: background-color 0.5s ease, padding 0.4s ease, backdrop-filter 0.5s ease;
+}
+
+.nav.scrolled {
+  background-color: rgba(245, 240, 235, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 14px 0;
+  box-shadow: 0 1px 0 var(--border-light);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-family: var(--font-en);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  color: #fff;
+  transition: color 0.5s ease;
+}
+
+.nav.scrolled .nav-logo { color: var(--dark-navy); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-en);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+.nav.scrolled .nav-links a { color: var(--text-secondary); }
+.nav.scrolled .nav-links a:hover { color: var(--dark-navy); }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+  z-index: 1001;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.nav.scrolled .hamburger span { background: var(--dark-navy); }
+
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(28, 43, 58, 0.97);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.mobile-menu.active { display: flex; opacity: 1; }
+
+.mobile-menu a {
+  font-family: var(--font-en);
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  transition: color 0.3s;
+}
+
+.mobile-menu a:hover { color: var(--gold-light); }
+
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* ===== Section: Hero ===== */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1C2B3A 0%, #2A3F52 30%, #1C2B3A 60%, #15202C 100%);
+  filter: brightness(1);
+  transform: scale(1.05);
+  transition: transform 8s ease-out;
+}
+
+.hero:hover .hero-bg { transform: scale(1.0); }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+}
+
+.hero-tagline {
+  font-family: var(--font-jp);
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: heroFadeUp 1.2s 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.hero-brand {
+  font-family: var(--font-en);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  opacity: 0;
+  animation: heroFadeUp 1.2s 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.hero-sub {
+  font-family: var(--font-en);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-top: 16px;
+  opacity: 0;
+  animation: heroFadeUp 1.2s 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: heroFadeUp 1.2s 1.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.scroll-indicator span {
+  font-family: var(--font-en);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+  animation: scrollPulse 2s infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ===== Section: About ===== */
+.about {
+  padding: 160px 0;
+  background: var(--bg-cream);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-label {
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.about-title {
+  font-family: var(--font-jp);
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  color: var(--dark-navy);
+}
+
+.about-title em {
+  font-style: italic;
+  font-family: var(--font-en);
+  color: var(--gold);
+}
+
+.about-text {
+  font-size: 0.95rem;
+  line-height: 2.2;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.about-text p + p { margin-top: 20px; }
+
+.about-image {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.about-image:hover img { transform: scale(1.03); }
+
+.about-image::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--gold);
+  opacity: 0.2;
+  z-index: -1;
+}
+
+@media (max-width: 768px) {
+  .about { padding: 100px 0; }
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .about-image { order: -1; }
+}
+
+/* ===== Section Divider ===== */
+.section-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto;
+  opacity: 0.4;
+}
+
+/* ===== Section: Products ===== */
+.products {
+  padding: 160px 0;
+  background: var(--bg-warm);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-label {
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font-en);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--dark-navy);
+}
+
+.section-desc {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-top: 16px;
+  font-weight: 300;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.product-card {
+  background: var(--bg-cream);
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.product-card:hover { transform: translateY(-4px); }
+
+.product-image {
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: #E8E2DA;
+  position: relative;
+}
+
+.product-image .placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(28,43,58,0.25);
+}
+
+.product-image .placeholder.p1 { background: linear-gradient(160deg, #E8E2DA 0%, #D4CEC6 50%, #C8BFB3 100%); }
+.product-image .placeholder.p2 { background: linear-gradient(160deg, #DFE4E8 0%, #C8CED4 50%, #B8C0C8 100%); }
+.product-image .placeholder.p3 { background: linear-gradient(160deg, #E5E0D5 0%, #D0C8BA 50%, #C4BAA8 100%); }
+.product-image .placeholder.p4 { background: linear-gradient(160deg, #E0DDD8 0%, #CCC6BC 50%, #BCB4A6 100%); }
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.product-card:hover .product-image img { transform: scale(1.05); }
+
+.product-info {
+  padding: 28px 24px;
+}
+
+.product-name {
+  font-family: var(--font-en);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.product-material {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.product-price {
+  font-family: var(--font-en);
+  font-size: 0.9rem;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 768px) {
+  .products { padding: 100px 0; }
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* ===== Section: Material ===== */
+.material {
+  padding: 160px 0;
+  background: var(--dark-navy);
+  color: #fff;
+}
+
+.material .section-title { color: #fff; }
+.material .section-desc { color: rgba(255,255,255,0.45); }
+
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.material-card { text-align: center; }
+
+.material-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 24px;
+  border: 1px solid rgba(184, 150, 90, 0.3);
+}
+
+.material-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.material-name {
+  font-family: var(--font-en);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--gold-light);
+}
+
+.material-name-jp {
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+  color: rgba(255,255,255,0.6);
+}
+
+.material-desc {
+  font-size: 0.8rem;
+  line-height: 1.9;
+  color: rgba(255,255,255,0.45);
+  font-weight: 300;
+}
+
+@media (max-width: 768px) {
+  .material { padding: 100px 0; }
+  .material-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .material-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== Section: Professional ===== */
+.professional {
+  padding: 160px 0;
+  background: var(--bg-cream);
+}
+
+.pro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.pro-label {
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.pro-title {
+  font-family: var(--font-jp);
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.pro-desc {
+  font-size: 0.9rem;
+  line-height: 2;
+  color: var(--text-secondary);
+  font-weight: 300;
+  margin-bottom: 40px;
+}
+
+.pro-features { list-style: none; margin-bottom: 48px; }
+
+.pro-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.pro-features li:first-child { border-top: 1px solid var(--border-light); }
+
+.pro-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(184, 150, 90, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+.pro-feature-text strong {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 2px;
+  font-size: 0.9rem;
+}
+
+.pro-feature-text span {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  font-weight: 300;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 40px;
+  background: var(--dark-navy);
+  color: #fff;
+  font-family: var(--font-jp);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+  transition: all 0.4s ease;
+  border: 1px solid var(--dark-navy);
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--dark-navy);
+}
+
+.btn-primary svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.btn-primary:hover svg { transform: translateX(4px); }
+
+.pro-image {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+}
+
+.pro-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .professional { padding: 100px 0; }
+  .pro-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .pro-image { order: -1; aspect-ratio: 16/9; }
+}
+
+/* ===== Section: Contact ===== */
+.contact {
+  padding: 160px 0;
+  background: var(--bg-warm);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+
+.contact-form { max-width: 480px; }
+
+.form-group { margin-bottom: 28px; }
+
+.form-group label {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-bottom: 1px solid rgba(28, 43, 58, 0.15);
+  background: transparent;
+  font-family: var(--font-jp);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-bottom-color: var(--gold);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.8;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-light);
+  font-weight: 300;
+}
+
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 48px;
+  background: var(--gold);
+  color: #fff;
+  font-family: var(--font-jp);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+  transition: all 0.4s ease;
+  border: 1px solid var(--gold);
+  margin-top: 8px;
+}
+
+.btn-submit:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.contact-info { padding-top: 8px; }
+
+.contact-info-label {
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.contact-info-title {
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+
+.contact-details {
+  font-size: 0.85rem;
+  line-height: 2.2;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.contact-details a {
+  color: var(--text-secondary);
+  transition: color 0.3s;
+}
+
+.contact-details a:hover { color: var(--gold); }
+
+@media (max-width: 768px) {
+  .contact { padding: 100px 0; }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+}
+
+/* ===== Footer ===== */
+.footer {
+  padding: 48px 0;
+  background: var(--dark-navy);
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  font-family: var(--font-en);
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.6);
+}
+
+.footer-social {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.4);
+  transition: all 0.3s;
+  font-size: 0.75rem;
+}
+
+.footer-social a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.footer-copy {
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  margin-top: 32px;
+  text-align: center;
+  color: rgba(255,255,255,0.25);
+}
+
+@media (max-width: 768px) {
+  .footer-inner {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo font-en">muru</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#material">Material</a></li>
+      <li><a href="#professional">Professional</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#products" class="mobile-link">Products</a>
+  <a href="#material" class="mobile-link">Material</a>
+  <a href="#professional" class="mobile-link">Professional</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-tagline font-jp">記憶にある光を、空間へ</p>
+    <h1 class="hero-brand font-en">muru</h1>
+    <p class="hero-sub font-en">lighting for remembered light</p>
+  </div>
+  <div class="scroll-indicator">
+    <span class="font-en">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="fade-in">
+        <p class="about-label font-en">About muru</p>
+        <h2 class="about-title">
+          <em>muru</em> &#8212; フィンランド語で<br>
+          "小さなかけら、愛しいもの"
+        </h2>
+        <div class="about-text">
+          <p>
+            私の記憶の中にある風景はいつも光が溶け込んでいるように柔らかで温かい。
+          </p>
+          <p>
+            お日様の下に干したシーツ、陽だまりの中で眠る猫、家族のほほえみ。<br>
+            散歩の途中に見つけた花畑、海にゆっくり沈んでいく夕陽。
+          </p>
+          <p>
+            そんな愛しい光の粒と温もりのかけらをそっと集める。<br>
+            思い出とこれからをつなぐ記憶のように、心に溶け込むプロダクト。
+          </p>
+          <p>
+            「muru」はフィンランド語で「小さなかけら」「愛しい人」。<br>
+            詩や物語の中で「小さくて大切なもの」「壊れやすくて愛おしいもの」の象徴として使われる言葉でもあります。
+          </p>
+        </div>
+      </div>
+      <div class="about-image fade-in fade-in-delay-1" style="background:linear-gradient(160deg,#E8E2DA,#D4CEC6,#C4BAA8);display:flex;align-items:center;justify-content:center;">
+        <span style="font-family:var(--font-en);font-size:3rem;font-weight:300;letter-spacing:0.2em;color:rgba(28,43,58,0.15);">muru</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Products ===== -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-label font-en">Collection</p>
+      <h2 class="section-title font-en">Products</h2>
+      <p class="section-desc">詩的な光と有機的なフォルム &#8212; 7 items / 15 SKU</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card fade-in">
+        <div class="product-image">
+          <div class="placeholder p1">pendant — flat cone</div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name font-en">muru pendant &#8212; flat cone</h3>
+          <p class="product-material">テクスチャガラス&times;真鍮 / Textured Glass &amp; Brass</p>
+          <p class="product-price font-en">&yen;55,000&ndash; <span style="font-size:0.75rem;color:var(--text-light)">tax incl.</span></p>
+          <p style="font-size:0.75rem;color:var(--text-light);margin-top:4px;">320&times;320&times;120mm / Black&times;Gold, White</p>
+        </div>
+      </div>
+      <div class="product-card fade-in fade-in-delay-1">
+        <div class="product-image">
+          <div class="placeholder p2">pendant — ripple disc</div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name font-en">muru pendant &#8212; ripple disc</h3>
+          <p class="product-material">波紋ガラス&times;真鍮 / Ripple Glass &amp; Brass</p>
+          <p class="product-price font-en">&yen;68,000&ndash; <span style="font-size:0.75rem;color:var(--text-light)">tax incl.</span></p>
+          <p style="font-size:0.75rem;color:var(--text-light);margin-top:4px;">360&times;360&times;300mm / Black&times;Gold, White</p>
+        </div>
+      </div>
+      <div class="product-card fade-in fade-in-delay-2">
+        <div class="product-image">
+          <div class="placeholder p3">pendant — globe</div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name font-en">muru pendant &#8212; globe</h3>
+          <p class="product-material">球体ガラス&times;真鍮 / Sphere Glass &amp; Brass</p>
+          <p class="product-price font-en">&yen;78,000&ndash; <span style="font-size:0.75rem;color:var(--text-light)">tax incl.</span></p>
+          <p style="font-size:0.75rem;color:var(--text-light);margin-top:4px;">300&times;300&times;120mm / Black&times;Gold, White</p>
+        </div>
+      </div>
+      <div class="product-card fade-in fade-in-delay-3">
+        <div class="product-image">
+          <div class="placeholder p4">pendant — pleats</div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name font-en">muru pendant &#8212; pleats</h3>
+          <p class="product-material">プリーツガラス&times;真鍮 / Pleated Glass &amp; Brass</p>
+          <p class="product-price font-en">&yen;110,000&ndash; <span style="font-size:0.75rem;color:var(--text-light)">tax incl.</span></p>
+          <p style="font-size:0.75rem;color:var(--text-light);margin-top:4px;">Black&times;Gold, White</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Material ===== -->
+<section class="material" id="material">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-label font-en">Material</p>
+      <h2 class="section-title font-en">Materials</h2>
+      <p class="section-desc">光を受けとめ、空間に届ける素材たち</p>
+    </div>
+    <div class="material-grid">
+      <div class="material-card fade-in">
+        <div class="material-image" style="background:linear-gradient(135deg,#C8D4DE,#A8B8C8);"></div>
+        <p class="material-name font-en">Glass</p>
+        <p class="material-name-jp">ガラス</p>
+        <p class="material-desc">
+          テクスチャガラス、波紋ガラス、<br>
+          フロストガラス、球体ガラス。<br>
+          光そのものの美しさを引き出す<br>
+          muruの主素材。
+        </p>
+      </div>
+      <div class="material-card fade-in fade-in-delay-1">
+        <div class="material-image" style="background:linear-gradient(135deg,#D4B882,#B8965A);"></div>
+        <p class="material-name font-en">Brass</p>
+        <p class="material-name-jp">真鍮</p>
+        <p class="material-desc">
+          時とともに深まる真鍮の色合いは、<br>
+          空間に静かな品格と<br>
+          経年の美しさを添えます。
+        </p>
+      </div>
+      <div class="material-card fade-in fade-in-delay-2">
+        <div class="material-image" style="background:linear-gradient(135deg,#E8DDD0,#D4C8B8);"></div>
+        <p class="material-name font-en">Ceramic</p>
+        <p class="material-name-jp">陶器</p>
+        <p class="material-desc">
+          土の温もりを宿す陶器は、<br>
+          光を柔らかく透過し、<br>
+          空間に温かな陰影を描きます。
+        </p>
+      </div>
+      <div class="material-card fade-in fade-in-delay-3">
+        <div class="material-image" style="background:linear-gradient(135deg,#3A3A3A,#1C1C1C);"></div>
+        <p class="material-name font-en">Steel</p>
+        <p class="material-name-jp">スチール</p>
+        <p class="material-desc">
+          ブラック×ゴールドの組み合わせで<br>
+          モダンな空間に馴染む<br>
+          構造的な美しさ。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Professional ===== -->
+<section class="professional" id="professional">
+  <div class="container">
+    <div class="pro-grid">
+      <div class="fade-in">
+        <p class="pro-label font-en">For Professionals</p>
+        <h2 class="pro-title">建築家・設計事務所の<br>皆さまへ</h2>
+        <p class="pro-desc">
+          muruは、設計の現場に寄り添うパートナーでありたいと考えています。
+          図面に落とし込むための技術データから、現場の施工条件まで。
+          照明選定に必要なすべてをご用意しています。
+        </p>
+        <ul class="pro-features">
+          <li>
+            <div class="pro-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <div class="pro-feature-text">
+              <strong>CAD / 3Dデータ提供</strong>
+              <span>DWG / DXF / 3DS形式でダウンロード可能</span>
+            </div>
+          </li>
+          <li>
+            <div class="pro-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+                <line x1="9" y1="21" x2="9" y2="9"/>
+              </svg>
+            </div>
+            <div class="pro-feature-text">
+              <strong>施工条件表</strong>
+              <span>天井荷重・配線要件・取付寸法を記載</span>
+            </div>
+          </li>
+          <li>
+            <div class="pro-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                <line x1="12" y1="2" x2="12" y2="22"/>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <div class="pro-feature-text">
+              <strong>コード長オーダー対応</strong>
+              <span>50cm単位でカスタム可能 / 天井高に合わせて調整</span>
+            </div>
+          </li>
+          <li>
+            <div class="pro-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+            </div>
+            <div class="pro-feature-text">
+              <strong>サンプル貸出制度</strong>
+              <span>実物確認のための無料貸出（最大2週間）</span>
+            </div>
+          </li>
+        </ul>
+        <a href="#" class="btn-primary">
+          プロフェッショナル登録はこちら
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+      <div class="pro-image fade-in fade-in-delay-1" style="background:linear-gradient(160deg,#E8E2DA,#D0C8BA,#C4BAA8);display:flex;align-items:center;justify-content:center;">
+        <span style="font-family:var(--font-en);font-size:1.5rem;font-weight:300;letter-spacing:0.2em;color:rgba(28,43,58,0.15);text-transform:uppercase;">For Professionals</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-form fade-in">
+        <div class="section-header" style="text-align:left;margin-bottom:48px;">
+          <p class="section-label font-en">Contact</p>
+          <h2 class="section-title font-en" style="font-size:clamp(1.6rem,3vw,2.2rem);">Get in Touch</h2>
+        </div>
+        <form onsubmit="event.preventDefault(); alert('This is a demo site.');">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="お名前">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="メールアドレス">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="お問い合わせ内容"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            送信する
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div class="contact-info fade-in fade-in-delay-1">
+        <p class="contact-info-label font-en">Information</p>
+        <h3 class="contact-info-title">株式会社日昇</h3>
+        <div class="contact-details">
+          <p>NISSHO Co., Ltd.</p>
+          <p style="margin-top:16px;">
+            〒791-1102<br>
+            愛媛県松山市来住町798-1
+          </p>
+          <p style="margin-top:16px;">
+            <a href="mailto:info@beauty-belle.jp">info@beauty-belle.jp</a>
+          </p>
+          <p style="margin-top:40px;font-size:0.8rem;color:var(--text-light);line-height:2;">
+            お問い合わせいただいた内容は、<br>
+            2営業日以内にご返信いたします。<br>
+            法人のお客様はお電話番号も<br>
+            お知らせいただけますと幸いです。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-logo font-en">muru</span>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Pinterest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
+            <path d="M8 12a4 4 0 1 1 8 0c0 4-3 6-3 6"/>
+            <line x1="12" y1="12" x2="10" y2="22"/>
+            <circle cx="12" cy="12" r="10"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <p class="footer-copy font-en">&copy; 2026 muru by NISSHO Co., Ltd. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// ===== Navigation scroll effect =====
+const nav = document.getElementById('nav');
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+  const currentScroll = window.pageYOffset;
+  if (currentScroll > 80) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+  lastScroll = currentScroll;
+}, { passive: true });
+
+// ===== Hamburger menu =====
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('active');
+  document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+});
+
+// ===== Intersection Observer for fade-in =====
+const observerOptions = {
+  root: null,
+  rootMargin: '0px 0px -60px 0px',
+  threshold: 0.1
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ===== Smooth scroll for anchor links =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
